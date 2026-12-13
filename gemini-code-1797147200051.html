@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="ms" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Jawi Bee – Belajar Jawi, Sikit-sikit Jadi Pandai!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;700&display=swap');
+
+  :root {
+    --honey: #FFD966;
+    --honey-dark: #F4B400;
+    --honey-light: #FFF8E1;
+    --sky: #BAE1FF;
+    --sky-dark: #4A90E2;
+    --mint: #BAFFC9;
+    --mint-dark: #2E8B57;
+    --pink: #FFDFBA;
+    --rose: #FFB3BA;
+    --rose-dark: #D9534F;
+    --lavender: #E2C6FF;
+    --text-dark: #2C3E50;
+    --text-muted: #5D6D7E;
+    --white: #FFFFFF;
+    --card-shadow: 0 8px 20px rgba(44, 62, 80, 0.08);
+    --radius: 22px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Fredoka', 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #FFFDF5 0%, #F0F9FF 50%, #F5FFF7 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Font Jawi Khas */
+  .jawi {
+    font-family: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif;
+    direction: rtl;
+    unicode-bidi: isolate;
+    line-height: 1.7;
+  }
+
+  .jawi-xl { font-size: 4.2rem; font-weight: 700; }
+  .jawi-lg { font-size: 2.8rem; font-weight: 700; }
+  .jawi-md { font-size: 2rem; font-weight: 700; }
+  .jawi-sm { font-size: 1.5rem; font-weight: 600; }
+
+  /* Header & Maskot */
+  header {
+    background: var(--honey);
+    padding: 14px 20px;
+    border-bottom: 5px solid var(--honey-dark);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .bee-mascot {
+    width: 54px;
+    height: 54px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(3deg); }
+  }
+
+  .brand-text h1 {
+    margin: 0;
+    font-size: 1.6rem;
+    color: #5C3D00;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-text p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #7A5200;
+    font-weight: 500;
+  }
+
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    background: var(--white);
+    padding: 8px 14px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.08);
+    border: 2px solid rgba(0,0,0,0.05);
+  }
+
+  .btn {
+    border: none;
+    border-radius: 16px;
+    padding: 12px 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+  }
+
+  .btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.12);
+  }
+
+  .btn-primary { background: var(--honey-dark); color: #3D2800; }
+  .btn-sky { background: var(--sky); color: #103A63; }
+  .btn-mint { background: var(--mint); color: #124D2B; }
+  .btn-rose { background: var(--rose); color: #631616; }
+  .btn-lavender { background: var(--lavender); color: #3B1863; }
+  .btn-white { background: var(--white); color: var(--text-dark); border: 2px solid #E5E8E8; }
+  .btn-sm { padding: 8px 14px; font-size: 0.9rem; border-radius: 12px; }
+  .btn-lg { padding: 16px 28px; font-size: 1.15rem; border-radius: 20px; }
+
+  /* Container */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+
+  /* Navigasi Utama */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+
+  .nav-tab {
+    background: var(--white);
+    border: 2px solid #EAECEE;
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    transition: 0.2s;
+  }
+
+  .nav-tab.active {
+    background: var(--sky-dark);
+    color: var(--white);
+    border-color: var(--sky-dark);
+  }
+
+  /* Kad & Grid */
+  .grid-modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--card-shadow);
+    border: 3px solid transparent;
+    transition: transform 0.2s;
+  }
+
+  .module-card {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .module-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .mod-a { border-color: var(--honey); background: linear-gradient(to bottom, #FFFDF5, #FFFFFF); }
+  .mod-b { border-color: var(--sky); background: linear-gradient(to bottom, #F4FAFF, #FFFFFF); }
+  .mod-c { border-color: var(--mint); background: linear-gradient(to bottom, #F4FFF7, #FFFFFF); }
+  .mod-d { border-color: var(--pink); background: linear-gradient(to bottom, #FFF9F2, #FFFFFF); }
+  .mod-e { border-color: var(--lavender); background: linear-gradient(to bottom, #FAF5FF, #FFFFFF); }
+  .mod-f { border-color: var(--rose); background: linear-gradient(to bottom, #FFF5F6, #FFFFFF); }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .progress-wrap {
+    width: 100%;
+    height: 12px;
+    background: #EAEDED;
+    border-radius: 50px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--honey-dark), var(--mint-dark));
+    border-radius: 50px;
+    transition: width 0.4s ease;
+  }
+
+  /* Seksyen Tersembunyi */
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.25s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Grid Huruf Modul A */
+  .letters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+    gap: 10px;
+    direction: rtl;
+    margin-top: 16px;
+  }
+
+  .letter-tile {
+    background: var(--white);
+    border: 3px solid var(--honey);
+    border-radius: 18px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.15s;
+    box-shadow: 0 3px 0 var(--honey);
+  }
+
+  .letter-tile:hover, .letter-tile.selected {
+    background: var(--honey-light);
+    border-color: var(--honey-dark);
+    transform: scale(1.05);
+  }
+
+  .letter-tile.non-connector {
+    border-color: var(--rose);
+    box-shadow: 0 3px 0 var(--rose);
+  }
+
+  /* Detail Huruf */
+  .letter-detail-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    border: 3px solid var(--sky);
+    margin-bottom: 20px;
+    box-shadow: var(--card-shadow);
+  }
+
+  .forms-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 14px;
+    text-align: center;
+  }
+
+  .forms-table th {
+    background: var(--sky);
+    padding: 10px;
+    font-size: 0.95rem;
+  }
+
+  .forms-table td {
+    border: 2px solid #EBF5FB;
+    padding: 12px;
+    background: #FAFDFF;
+  }
+
+  /* Kawasan Permainan & Latihan */
+  .game-arena {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--card-shadow);
+    border: 3px solid var(--honey);
+  }
+
+  .tile-bank, .answer-slot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    min-height: 76px;
+    padding: 14px;
+    border-radius: 18px;
+    margin: 14px 0;
+  }
+
+  .answer-slot {
+    background: #F8F9F9;
+    border: 3px dashed #BDC3C7;
+    direction: rtl;
+  }
+
+  .tile-bank {
+    background: var(--honey-light);
+    border: 2px solid var(--honey);
+    direction: rtl;
+  }
+
+  .jawi-chip {
+    background: var(--white);
+    border: 3px solid var(--sky-dark);
+    border-radius: 16px;
+    padding: 10px 20px;
+    font-size: 2.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--sky);
+    user-select: none;
+    transition: 0.12s;
+  }
+
+  .jawi-chip:active {
+    transform: translateY(3px);
+  }
+
+  .jawi-chip.non-conn-tag {
+    border-color: var(--rose-dark);
+    box-shadow: 0 4px 0 var(--rose);
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .option-btn {
+    background: var(--white);
+    border: 3px solid #D6EAF8;
+    border-radius: 18px;
+    padding: 16px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.15s;
+    font-family: inherit;
+  }
+
+  .option-btn:hover {
+    background: #EBF5FB;
+    border-color: var(--sky-dark);
+  }
+
+  .option-btn.correct {
+    background: var(--mint);
+    border-color: var(--mint-dark);
+    color: #0E3E22;
+  }
+
+  .option-btn.wrong {
+    background: var(--rose);
+    border-color: var(--rose-dark);
+    color: #5A1212;
+  }
+
+  /* Kotak Maklum Balas */
+  .feedback-box {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 18px;
+    display: none;
+    animation: fadeIn 0.2s;
+  }
+
+  .feedback-box.success {
+    display: block;
+    background: #EAFAF1;
+    border: 3px solid var(--mint-dark);
+    color: #145A32;
+  }
+
+  .feedback-box.error {
+    display: block;
+    background: #FDEDEC;
+    border: 3px solid var(--rose-dark);
+    color: #78281F;
+  }
+
+  /* Papan Kekunci Jawi Maya */
+  .jawi-keyboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+    gap: 8px;
+    direction: rtl;
+    background: #F4F6F7;
+    padding: 14px;
+    border-radius: 18px;
+    margin-top: 12px;
+  }
+
+  .key-btn {
+    background: var(--white);
+    border: 2px solid #D5D8DC;
+    border-radius: 12px;
+    padding: 8px 4px;
+    font-size: 1.6rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #BDC3C7;
+  }
+
+  .key-btn:active {
+    transform: translateY(2px);
+  }
+
+  .jawi-input-field {
+    width: 100%;
+    padding: 14px 18px;
+    font-size: 2.2rem;
+    border: 3px solid var(--sky-dark);
+    border-radius: 16px;
+    text-align: center;
+    background: #FAFDFF;
+    margin: 10px 0;
+  }
+
+  /* Kanvas Menulis Modul F */
+  .canvas-container {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    height: 300px;
+    margin: 14px auto;
+    border: 4px dashed var(--sky-dark);
+    border-radius: 22px;
+    background: #FFFFFF;
+    touch-action: none;
+    overflow: hidden;
+  }
+
+  #writingCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+  }
+
+  .canvas-guide-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    color: rgba(74, 144, 226, 0.22);
+    font-size: 9rem;
+    user-select: none;
+  }
+
+  /* Papan Skor & Lencana */
+  .badges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+  }
+
+  .badge-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 16px;
+    text-align: center;
+    border: 3px solid #EAECEE;
+    opacity: 0.5;
+  }
+
+  .badge-card.unlocked {
+    opacity: 1;
+    border-color: var(--honey-dark);
+    background: var(--honey-light);
+  }
+
+  /* Jadual Mod Guru */
+  .teacher-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+  }
+
+  .teacher-table th, .teacher-table td {
+    border: 1px solid #D5D8DC;
+    padding: 10px;
+    text-align: left;
+  }
+
+  .teacher-table th {
+    background: var(--sky);
+  }
+
+  /* Responsif */
+  @media (max-width: 650px) {
+    .jawi-xl { font-size: 3.2rem; }
+    .jawi-lg { font-size: 2.2rem; }
+    .brand-text h1 { font-size: 1.3rem; }
+    .canvas-container { height: 240px; }
+    .canvas-guide-overlay { font-size: 6.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand" onclick="switchView('home')">
+    <!-- Maskot Lebah Comel SVG -->
+    <svg class="bee-mascot" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="30" rx="16" ry="11" fill="#E0F7FA" stroke="#4A90E2" stroke-width="3" transform="rotate(-25 32 30)"/>
+      <ellipse cx="68" cy="30" rx="16" ry="11" fill="#E0F7FA" stroke="#4A90E2" stroke-width="3" transform="rotate(25 68 30)"/>
+      <ellipse cx="50" cy="58" rx="28" ry="24" fill="#FFD966" stroke="#5C3D00" stroke-width="4"/>
+      <path d="M27 50 Q50 56 73 50" stroke="#5C3D00" stroke-width="5" fill="none"/>
+      <path d="M25 63 Q50 69 75 63" stroke="#5C3D00" stroke-width="5" fill="none"/>
+      <circle cx="40" cy="44" r="4" fill="#2C3E50"/>
+      <circle cx="60" cy="44" r="4" fill="#2C3E50"/>
+      <circle cx="35" cy="50" r="4" fill="#FFB3BA" opacity="0.8"/>
+      <circle cx="65" cy="50" r="4" fill="#FFB3BA" opacity="0.8"/>
+      <path d="M44 51 Q50 57 56 51" stroke="#5C3D00" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M42 35 Q36 20 28 22" stroke="#5C3D00" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M58 35 Q64 20 72 22" stroke="#5C3D00" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="28" cy="22" r="3.5" fill="#F4B400"/>
+      <circle cx="72" cy="22" r="3.5" fill="#F4B400"/>
+    </svg>
+    <div class="brand-text">
+      <h1>Jawi Bee 🐝</h1>
+      <p>Belajar Jawi, Sikit-sikit Jadi Pandai!</p>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-pill" title="Bintang Terkumpul">⭐ <span id="statStars">0</span></div>
+    <div class="stat-pill" title="Titik Madu">🍯 <span id="statHoney">0</span></div>
+    <div class="stat-pill" title="Tahap Pelajar">🎓 <span id="statLevel">Tahap 1</span></div>
+    <button class="btn btn-lavender btn-sm" onclick="switchView('teacher')">👩‍🏫 Mod Guru</button>
+  </div>
+</header>
+
+<div class="container">
+  <!-- Navigasi Pantas -->
+  <div class="nav-tabs" id="mainNav">
+    <button class="nav-tab active" data-view="home" onclick="switchView('home')">🏠 Utama</button>
+    <button class="nav-tab" data-view="modA" onclick="switchView('modA')">🔤 Modul A: Huruf</button>
+    <button class="nav-tab" data-view="modB" onclick="switchView('modB')">🔗 Modul B: Sambung</button>
+    <button class="nav-tab" data-view="modC" onclick="switchView('modC')">🧱 Modul C: Perkataan</button>
+    <button class="nav-tab" data-view="modD" onclick="switchView('modD')">📖 Modul D: Ayat</button>
+    <button class="nav-tab" data-view="modE" onclick="switchView('modE')">🔄 Modul E: Jawi ↔ Rumi</button>
+    <button class="nav-tab" data-view="modF" onclick="switchView('modF')">✍️ Modul F: Menulis</button>
+    <button class="nav-tab" data-view="games" onclick="switchView('games')">🎮 Permainan Jawi Bee</button>
+    <button class="nav-tab" data-view="adaptive" onclick="switchView('adaptive')">🧠 Ulang Kaji Pintar</button>
+  </div>
+
+  <!-- ================= HALAMAN UTAMA ================= -->
+  <div id="view-home" class="section active">
+    <div class="card" style="background: linear-gradient(120deg, #FFF8E1, #EBF5FB); border: 3px solid var(--honey); margin-bottom: 20px;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+        <div>
+          <span class="badge" style="background: var(--honey); color:#5C3D00;">Sekolah Ugama Negara Brunei Darussalam</span>
+          <h2 style="margin: 4px 0 8px 0; font-size: 1.7rem;">Assalamualaikum! Jom Belajar Jawi Bersama Lebah Madu! 🐝</h2>
+          <p style="margin: 0 0 14px 0; color: var(--text-muted); max-width: 650px;">
+            Kuasai huruf Jawi dari <strong>Alif (ا)</strong> hingga <strong>Nya (ڽ)</strong>, cara menyambung huruf, mengeja perkataan Sekolah Ugama, membina ayat, dan latihan peperiksaan secara berperingkat.
+          </p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-lg" onclick="switchView('games')">🎮 Mula Permainan Jawi Bee</button>
+            <button class="btn btn-sky btn-lg" onclick="switchView('modA')">🔤 Mula Dari Asas (Huruf)</button>
+            <button class="btn btn-rose" id="btnWeakPractice" onclick="switchView('adaptive')">🎯 Latih Huruf Lemah (<span id="weakCountBadge">0</span>)</button>
+          </div>
+        </div>
+        <div style="text-align:center; background:white; padding:16px 22px; border-radius:20px; border:3px solid var(--mint);">
+          <div style="font-size:0.9rem; font-weight:600; color:var(--text-muted);">Penguasaan Keseluruhan</div>
+          <div style="font-size:2.2rem; font-weight:700; color:var(--mint-dark);" id="overallMasteryText">0%</div>
+          <div class="progress-wrap" style="width:160px;">
+            <div class="progress-fill" id="overallMasteryBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin: 18px 0 12px 0;">📚 6 Modul Pembelajaran Berperingkat</h3>
+    <div class="grid-modules">
+      <div class="card module-card mod-a" onclick="switchView('modA')">
+        <div>
+          <span class="badge" style="background:var(--honey);">Modul A</span>
+          <h3>Kenali Huruf Jawi (ا – ڽ)</h3>
+          <p style="color:var(--text-muted); font-size:0.95rem;">37 huruf Jawi lengkap dengan sebutan, bentuk pangkal/tengah/hujung, dan panduan huruf sombong (tidak boleh disambung selepasnya).</p>
+        </div>
+        <div>
+          <div class="progress-wrap"><div class="progress-fill" id="progModA" style="width:0%"></div></div>
+          <div style="text-align:right; font-size:0.85rem; margin-top:6px; font-weight:600;">Klik untuk belajar →</div>
+        </div>
+      </div>
+
+      <div class="card module-card mod-b" onclick="switchView('modB')">
+        <div>
+          <span class="badge" style="background:var(--sky);">Modul B</span>
+          <h3>Sambung Huruf Jawi</h3>
+          <p style="color:var(--text-muted); font-size:0.95rem;">Susun kad huruf berasingan menjadi perkataan Jawi bersambung. Fahami perubahan bentuk huruf secara visual.</p>
+        </div>
+        <div>
+          <div class="progress-wrap"><div class="progress-fill" id="progModB" style="width:0%"></div></div>
+          <div style="text-align:right; font-size:0.85rem; margin-top:6px; font-weight:600;">Klik untuk belajar →</div>
+        </div>
+      </div>
+
+      <div class="card module-card mod-c" onclick="switchView('modC')">
+        <div>
+          <span class="badge" style="background:var(--mint);">Modul C</span>
+          <h3>Bina Perkataan Jawi</h3>
+          <p style="color:var(--text-muted); font-size:0.95rem;">55+ perkataan asas & Sekolah Ugama. Susun huruf atau taip menggunakan papan kekunci Jawi.</p>
+        </div>
+        <div>
+          <div class="progress-wrap"><div class="progress-fill" id="progModC" style="width:0%"></div></div>
+          <div style="text-align:right; font-size:0.85rem; margin-top:6px; font-weight:600;">Klik untuk belajar →</div>
+        </div>
+      </div>
+
+      <div class="card module-card mod-d" onclick="switchView('modD')">
+        <div>
+          <span class="badge" style="background:var(--pink);">Modul D</span>
+          <h3>Bina Ayat Jawi</h3>
+          <p style="color:var(--text-muted); font-size:0.95rem;">Susun perkataan menjadi ayat yang betul, baca ayat pendek, padankan Rumi-Jawi, dan lengkapkan tempat kosong.</p>
+        </div>
+        <div>
+          <div class="progress-wrap"><div class="progress-fill" id="progModD" style="width:0%"></div></div>
+          <div style="text-align:right; font-size:0.85rem; margin-top:6px; font-weight:600;">Klik untuk belajar →</div>
+        </div>
+      </div>
+
+      <div class="card module-card mod-e" onclick="switchView('modE')">
+        <div>
+          <span class="badge" style="background:var(--lavender);">Modul E</span>
+          <h3>Jawi ↔ Rumi</h3>
+          <p style="color:var(--text-muted); font-size:0.95rem;">Latihan menukar Jawi ke Rumi dan Rumi ke Jawi melalui pilihan jawapan, menaip, dan padanan pantas.</p>
+        </div>
+        <div>
+          <div class="progress-wrap"><div class="progress-fill" id="progModE" style="width:0%"></div></div>
+          <div style="text-align:right; font-size:0.85rem; margin-top:6px; font-weight:600;">Klik untuk belajar →</div>
+        </div>
+      </div>
+
+      <div class="card module-card mod-f" onclick="switchView('modF')">
+        <div>
+          <span class="badge" style="background:var(--rose);">Modul F</span>
+          <h3>Latihan Menulis Jawi</h3>
+          <p style="color:var(--text-muted); font-size:0.95rem;">Papan tulis digital mesra jari dan stylus (iPad/Tablet) dengan panduan arah penulisan dari kanan ke kiri.</p>
+        </div>
+        <div>
+          <div class="progress-wrap"><div class="progress-fill" id="progModF" style="width:0%"></div></div>
+          <div style="text-align:right; font-size:0.85rem; margin-top:6px; font-weight:600;">Klik untuk menulis →</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin: 24px 0 12px 0;">🏅 Lencana Pencapaian Jawi Bee</h3>
+    <div class="badges-grid" id="badgesContainer"></div>
+  </div>
+
+  <!-- ================= MODUL A: KENALI HURUF JAWI ================= -->
+  <div id="view-modA" class="section">
+    <div class="card" style="margin-bottom:16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0;">🔤 Modul A: Kenali Huruf Jawi (ا hingga ڽ)</h2>
+          <p style="margin:4px 0 0 0; color:var(--text-muted);">Klik mana-mana huruf di bawah untuk melihat bentuk sambungan, contoh perkataan Sekolah Ugama, dan bunyi sebutan.</p>
+        </div>
+        <button class="btn btn-primary" onclick="startMiniLetterQuiz()">🎯 Latihan Padanan Huruf & Bunyi</button>
+      </div>
+      <div style="margin-top:10px; font-size:0.9rem;">
+        <span style="display:inline-block; width:14px; height:14px; background:var(--honey); border-radius:4px; vertical-align:middle;"></span> Boleh disambung selepasnya &nbsp;&nbsp;
+        <span style="display:inline-block; width:14px; height:14px; background:var(--rose); border-radius:4px; vertical-align:middle;"></span> Huruf Sombong / Tidak boleh disambung selepasnya (ا د ذ ر ز و ۏ ء)
+      </div>
+    </div>
+
+    <!-- Kotak Penerangan Huruf Terpilih -->
+    <div class="letter-detail-box" id="letterDetailBox">
+      <div style="display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between;">
+        <div style="text-align:center; min-width:160px; background:var(--honey-light); padding:16px; border-radius:20px; border:3px solid var(--honey);">
+          <div class="jawi jawi-xl" id="detJawi">ا</div>
+          <div style="font-size:1.3rem; font-weight:700;" id="detName">Alif</div>
+          <div style="font-size:1rem; color:var(--sky-dark); font-weight:600;" id="detRumi">Padanan Rumi: A / E</div>
+          <button class="btn btn-sky btn-sm" style="margin-top:10px;" onclick="speakCurrentLetter()">🔊 Dengar Sebutan</button>
+        </div>
+
+        <div style="flex:1; min-width:260px;">
+          <div id="detConnBadge" class="badge" style="background:var(--rose); font-size:0.95rem; padding:6px 14px;">
+            Tidak boleh disambung selepasnya (Huruf Pemutus)
+          </div>
+          <p id="detConnDesc" style="margin:8px 0; font-size:1rem;">
+            Huruf <strong>Alif (ا)</strong> boleh disambung dengan huruf sebelumnya, tetapi <strong>tidak boleh</strong> disambung dengan huruf selepasnya.
+          </p>
+
+          <div style="background:#F4FFF7; border:2px solid var(--mint-dark); border-radius:16px; padding:12px 16px; margin-top:10px; display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <div style="font-size:0.85rem; color:var(--text-muted);">Contoh Perkataan Sekolah Ugama:</div>
+              <div style="font-size:1.25rem; font-weight:700;" id="detExRumi">Allah / Ibu</div>
+            </div>
+            <div class="jawi jawi-lg" id="detExJawi" style="color:var(--mint-dark);">الله / ايبو</div>
+          </div>
+
+          <table class="forms-table">
+            <thead>
+              <tr>
+                <th>Tunggal</th>
+                <th>Pangkal (Awal)</th>
+                <th>Tengah</th>
+                <th>Hujung (Akhir)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="jawi jawi-md" id="formIso">ا</td>
+                <td class="jawi jawi-md" id="formIni">ا</td>
+                <td class="jawi jawi-md" id="formMed">ـا</td>
+                <td class="jawi jawi-md" id="formFin">ـا</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mini Kuiz Modul A -->
+    <div id="modAQuizBox" class="game-arena" style="display:none; margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="margin:0;">🎯 Latihan Kenali Huruf & Bunyi</h3>
+        <button class="btn btn-white btn-sm" onclick="document.getElementById('modAQuizBox').style.display='none'">Tutup Latihan</button>
+      </div>
+      <div id="modAQuizContent" style="margin-top:14px;"></div>
+    </div>
+
+    <!-- Senarai 37 Huruf -->
+    <div class="letters-grid" id="lettersGrid"></div>
+  </div>
+
+  <!-- ================= MODUL B: SAMBUNG HURUF ================= -->
+  <div id="view-modB" class="section">
+    <div class="game-arena">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0;">🔗 Modul B: Sambung Huruf Jawi</h2>
+          <p style="margin:4px 0 0 0; color:var(--text-muted);">Klik kad huruf dari kanan ke kiri mengikut urutan ejaan yang betul untuk menyambungnya!</p>
+        </div>
+        <div>
+          <select id="modBDiff" class="btn btn-white btn-sm" onchange="loadModBQuestion()">
+            <option value="1">Tahap 1: Mudah (2-3 Huruf)</option>
+            <option value="2">Tahap 2: Sederhana (4 Huruf)</option>
+            <option value="3">Tahap 3: Mencabar (5+ Huruf)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin:18px 0; padding:16px; background:#F4FAFF; border-radius:18px; border:2px solid var(--sky);">
+        <div style="font-size:0.95rem; color:var(--text-muted);">Bina perkataan Jawi bagi:</div>
+        <div style="font-size:2rem; font-weight:700; color:var(--sky-dark);" id="modBTargetRumi">Buku</div>
+        <div style="font-size:0.95rem; color:var(--text-muted);" id="modBHint">Petunjuk: 4 huruf (ب + و + ك + و)</div>
+      </div>
+
+      <div style="text-align:center; font-weight:600;">Susunan Huruf Anda (Kanan → Kiri):</div>
+      <div class="answer-slot" id="modBAnswerSlot"></div>
+
+      <div style="text-align:center; margin:10px 0;">
+        <div style="font-size:0.9rem; color:var(--text-muted);">Pratonton Sambungan Semasa:</div>
+        <div class="jawi jawi-xl" id="modBLivePreview" style="color:var(--mint-dark); min-height:70px;">...</div>
+      </div>
+
+      <div style="text-align:center; font-weight:600;">Pilih Kad Huruf (Merah = Tidak boleh sambung selepasnya):</div>
+      <div class="tile-bank" id="modBTileBank"></div>
+
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:14px;">
+        <button class="btn btn-white" onclick="resetModBAnswer()">🔄 Padam Susunan</button>
+        <button class="btn btn-primary btn-lg" onclick="checkModBAnswer()">✅ Semak Sambungan</button>
+        <button class="btn btn-sky" onclick="loadModBQuestion()">Soalan Seterusnya →</button>
+      </div>
+
+      <div id="modBFeedback" class="feedback-box"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODUL C: BINA PERKATAAN ================= -->
+  <div id="view-modC" class="section">
+    <div class="game-arena">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0;">🧱 Modul C: Bina Perkataan Jawi</h2>
+          <p style="margin:4px 0 0 0; color:var(--text-muted);">Eja perkataan Rumi ke dalam tulisan Jawi menggunakan kad huruf atau papan kekunci Jawi.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <select id="modCCat" class="btn btn-white btn-sm" onchange="loadModCQuestion()">
+            <option value="all">Semua Kategori (55+ Perkataan)</option>
+            <option value="asas">Kata Asas Harian</option>
+            <option value="ugama">Istilah Sekolah Ugama</option>
+            <option value="sekolah">Sekolah & Ilmu</option>
+          </select>
+          <button class="btn btn-sky btn-sm" onclick="toggleModCMode()" id="btnModCMode">⌨️ Tukar ke Mod Taip</button>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin:18px 0; padding:18px; background:#F4FFF7; border-radius:18px; border:2px solid var(--mint-dark);">
+        <span class="badge" style="background:var(--mint);" id="modCCatBadge">Kata Asas</span>
+        <div style="font-size:2.2rem; font-weight:700; margin:6px 0;" id="modCRumiWord">Saya</div>
+        <div style="font-size:0.95rem; color:var(--text-muted);" id="modCSubHint">Eja perkataan ini dalam tulisan Jawi</div>
+      </div>
+
+      <!-- Mod Susun Kad -->
+      <div id="modCTileMode">
+        <div class="answer-slot" id="modCAnswerSlot"></div>
+        <div class="tile-bank" id="modCTileBank"></div>
+      </div>
+
+      <!-- Mod Taip Papan Kekunci Jawi -->
+      <div id="modCTypeMode" style="display:none;">
+        <input type="text" id="modCTextInput" class="jawi jawi-input-field" placeholder="تايڤ دسيني..." readonly>
+        <div class="jawi-keyboard" id="modCKeyboard"></div>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:16px;">
+        <button class="btn btn-white" onclick="clearModCInput()">🔄 Kosongkan</button>
+        <button class="btn btn-primary btn-lg" onclick="checkModCAnswer()">✅ Semak Ejaan</button>
+        <button class="btn btn-mint" onclick="loadModCQuestion()">Perkataan Lain →</button>
+      </div>
+
+      <div id="modCFeedback" class="feedback-box"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODUL D: BINA AYAT JAWI ================= -->
+  <div id="view-modD" class="section">
+    <div class="game-arena">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0;">📖 Modul D: Bina & Baca Ayat Jawi</h2>
+          <p style="margin:4px 0 0 0; color:var(--text-muted);">Susun perkataan menjadi ayat yang lengkap, padankan ayat, atau isi tempat kosong.</p>
+        </div>
+        <select id="modDActivityType" class="btn btn-white btn-sm" onchange="loadModDQuestion()">
+          <option value="arrange">1. Susun Perkataan Jadi Ayat</option>
+          <option value="match">2. Padankan Ayat Rumi & Jawi</option>
+          <option value="fill">3. Lengkapkan Tempat Kosong</option>
+        </select>
+      </div>
+
+      <div id="modDContent" style="margin-top:18px;"></div>
+      <div id="modDFeedback" class="feedback-box"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODUL E: JAWI KE RUMI & RUMI KE JAWI ================= -->
+  <div id="view-modE" class="section">
+    <div class="game-arena">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0;">🔄 Modul E: Jawi ↔ Rumi</h2>
+          <p style="margin:4px 0 0 0; color:var(--text-muted);">Uji kemahiran membaca tulisan Jawi ke Rumi dan menukar Rumi ke Jawi.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="modEDirection" class="btn btn-lavender btn-sm" onchange="loadModEQuestion()">
+            <option value="j2r">Arah 1: Jawi → Rumi</option>
+            <option value="r2j">Arah 2: Rumi → Jawi</option>
+          </select>
+          <select id="modEFormat" class="btn btn-white btn-sm" onchange="loadModEQuestion()">
+            <option value="mcq">Pilihan Jawapan</option>
+            <option value="type">Input Menaip</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="modEContent" style="margin-top:18px;"></div>
+      <div id="modEFeedback" class="feedback-box"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODUL F: LATIHAN MENULIS ================= -->
+  <div id="view-modF" class="section">
+    <div class="game-arena">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0;">✍️ Modul F: Latihan Menulis Jawi Digital</h2>
+          <p style="margin:4px 0 0 0; color:var(--text-muted);">Gunakan jari atau stylus (Apple Pencil) untuk menekap huruf dan perkataan dari <strong>Kanan ke Kiri (←)</strong>.</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <select id="modFSelect" class="btn btn-white btn-sm" onchange="updateWritingGuide()">
+            <optgroup label="Huruf Tunggal">
+              <option value="ا|Alif – Tarik garis lurus dari atas ke bawah (↓)">Huruf: ا (Alif)</option>
+              <option value="ب|Ba – Mula dari kanan ke kiri, letak satu titik di bawah (←)">Huruf: ب (Ba)</option>
+              <option value="ج|Jim – Lengkungan kepala di atas, perut ke bawah, satu titik di tengah">Huruf: ج (Jim)</option>
+              <option value="س|Sin – Tiga gigi kecil dari kanan ke kiri diikuti mangkuk besar">Huruf: س (Sin)</option>
+              <option value="ع|Ain – Kepala kecil melengkung ke kiri, badan besar di bawah garisan">Huruf: ع (Ain)</option>
+              <option value="ڠ|Nga – Seperti Ain tetapi mempunyai tiga titik di atas">Huruf: ڠ (Nga)</option>
+              <option value="ڤ|Pa – Seperti Ba tetapi mempunyai tiga titik di bawah">Huruf: ڤ (Pa)</option>
+              <option value="ک|Kaf – Tarik dari atas ke bawah lalu melintang ke kiri">Huruf: ک (Kaf)</option>
+              <option value="ݢ|Ga – Seperti Kaf dengan satu titik di atas">Huruf: ݢ (Ga)</option>
+              <option value="ڽ|Nya – Seperti Nun besar dengan tiga titik di tengah">Huruf: ڽ (Nya)</option>
+            </optgroup>
+            <optgroup label="Perkataan Sekolah Ugama">
+              <option value="بوکو|Buku – Ba-Wau bersambung, Kaf-Wau bersambung">Perkataan: بوکو (Buku)</option>
+              <option value="ساي|Saya – Sin-Alif bersambung, Ya tunggal di hujung">Perkataan: ساي (Saya)</option>
+              <option value="صلاة|Solat – Sad-Lam-Alif bersambung, Ta Marbutah di hujung">Perkataan: صلاة (Solat)</option>
+              <option value="بروني|Brunei – Ba-Ra bersambung, Wau tunggal, Nun-Ya bersambung">Perkataan: بروني (Brunei)</option>
+              <option value="اسلام|Islam – Alif tunggal, Sin-Lam-Alif bersambung, Mim di hujung">Perkataan: اسلام (Islam)</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div style="text-align:center; background:#FFFDF5; border:2px solid var(--honey); border-radius:16px; padding:12px; margin-top:14px;">
+        <div style="font-weight:700; color:#7A5200;" id="writingDirectionText">Panduan: Alif – Tarik garis lurus dari atas ke bawah (↓)</div>
+        <div style="font-size:0.9rem; color:var(--rose-dark); font-weight:600; margin-top:4px;">⬅️ Arah Penulisan Jawi: Sentiasa bermula dari KANAN ke KIRI</div>
+      </div>
+
+      <div class="canvas-container">
+        <div class="canvas-guide-overlay jawi" id="canvasGuideText">ا</div>
+        <canvas id="writingCanvas"></canvas>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; align-items:center;">
+        <button class="btn btn-white btn-sm" onclick="setPenColor('#2C3E50')">⚫ Dakwat Hitam</button>
+        <button class="btn btn-sky btn-sm" onclick="setPenColor('#2980B9')">🔵 Dakwat Biru</button>
+        <button class="btn btn-mint btn-sm" onclick="setPenColor('#27AE60')">🟢 Dakwat Hijau</button>
+        <button class="btn btn-rose btn-sm" onclick="clearCanvas()">🧹 Padam Papan</button>
+        <button class="btn btn-primary" onclick="completeWritingPractice()">⭐ Selesai Menulis (+2 Bintang)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PERMAINAN JAWI BEE ================= -->
+  <div id="view-games" class="section">
+    <!-- Menu Pemilihan Permainan -->
+    <div id="gameMenu" class="card">
+      <h2 style="margin-top:0;">🎮 Arena Permainan Jawi Bee</h2>
+      <p style="color:var(--text-muted);">Pilih jenis permainan, tahap kesukaran, dan kumpulkan bintang serta madu sebanyak mungkin!</p>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:16px 0; background:#F8F9F9; padding:16px; border-radius:18px;">
+        <div>
+          <label style="font-weight:600; display:block; margin-bottom:6px;">Tahap Kesukaran:</label>
+          <select id="gameDifficulty" class="btn btn-white" style="width:100%;">
+            <option value="mudah">🌟 Mudah (Darjah Pra / 1)</option>
+            <option value="sederhana">⭐⭐ Sederhana (Darjah 2 - 3)</option>
+            <option value="sukar">⭐⭐⭐ Sukar (Darjah 4 - 6)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-weight:600; display:block; margin-bottom:6px;">Jumlah Soalan:</label>
+          <select id="gameQuestionCount" class="btn btn-white" style="width:100%;">
+            <option value="5">5 Soalan (Pantas)</option>
+            <option value="10" selected>10 Soalan (Standard)</option>
+            <option value="15">15 Soalan (Cabaran)</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-weight:600; display:block; margin-bottom:6px;">Pemasa (Timer):</label>
+          <select id="gameTimerOption" class="btn btn-white" style="width:100%;">
+            <option value="0">Tiada Pemasa (Santai)</option>
+            <option value="20">20 Saat / Soalan</option>
+            <option value="15">15 Saat / Soalan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-modules" id="gameModesGrid"></div>
+    </div>
+
+    <!-- Skrin Permainan Aktif -->
+    <div id="activeGameScreen" class="game-arena" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <span class="badge" style="background:var(--honey);" id="gameModeTitle">Permainan</span>
+          <span style="font-weight:700; margin-left:8px;">Soalan <span id="gameQNum">1</span> / <span id="gameQTotal">10</span></span>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <span id="gameTimerBadge" class="badge" style="background:var(--rose); display:none;">⏱️ <span id="gameTimerVal">20</span>s</span>
+          <span class="stat-pill">Skor: <strong id="gameScoreVal">0</strong></span>
+          <button class="btn btn-white btn-sm" onclick="quitGame()">✖ Keluar</button>
+        </div>
+      </div>
+
+      <div class="progress-wrap" style="margin-bottom:20px;">
+        <div class="progress-fill" id="gameProgressBar" style="width:0%"></div>
+      </div>
+
+      <div id="gameQuestionArea"></div>
+      <div id="gameFeedbackBox" class="feedback-box"></div>
+      <div style="text-align:center; margin-top:16px;">
+        <button class="btn btn-primary btn-lg" id="gameNextBtn" style="display:none;" onclick="nextGameQuestion()">Soalan Seterusnya →</button>
+      </div>
+    </div>
+
+    <!-- Skrin Keputusan Akhir -->
+    <div id="gameResultScreen" class="card" style="display:none; text-align:center; border:4px solid var(--honey-dark);">
+      <div style="font-size:4rem;">🏆🐝</div>
+      <h2 id="resEncouragement" style="color:#5C3D00; margin:8px 0;">Alhamdulillah! Anda semakin hebat dalam Jawi!</h2>
+      <div class="badge" id="resRankBadge" style="background:var(--mint); font-size:1.1rem; padding:8px 18px;">Jawi Bee Champion!</div>
+
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:12px; margin:22px 0;">
+        <div style="background:#FFFDF5; padding:14px; border-radius:16px; border:2px solid var(--honey);">
+          <div style="font-size:0.85rem; color:var(--text-muted);">Skor Akhir</div>
+          <div style="font-size:1.8rem; font-weight:700;" id="resScore">0</div>
+        </div>
+        <div style="background:#F4FFF7; padding:14px; border-radius:16px; border:2px solid var(--mint-dark);">
+          <div style="font-size:0.85rem; color:var(--text-muted);">Jawapan Betul</div>
+          <div style="font-size:1.8rem; font-weight:700; color:var(--mint-dark);" id="resCorrect">0</div>
+        </div>
+        <div style="background:#FFF5F6; padding:14px; border-radius:16px; border:2px solid var(--rose-dark);">
+          <div style="font-size:0.85rem; color:var(--text-muted);">Jawapan Salah</div>
+          <div style="font-size:1.8rem; font-weight:700; color:var(--rose-dark);" id="resWrong">0</div>
+        </div>
+        <div style="background:#F4FAFF; padding:14px; border-radius:16px; border:2px solid var(--sky-dark);">
+          <div style="font-size:0.85rem; color:var(--text-muted);">Penguasaan</div>
+          <div style="font-size:1.8rem; font-weight:700; color:var(--sky-dark);" id="resPercent">0%</div>
+        </div>
+      </div>
+
+      <div id="resReviewSection" style="text-align:left; background:#FDEDEC; padding:16px; border-radius:16px; margin-bottom:20px; display:none;">
+        <h4 style="margin:0 0 8px 0; color:#78281F;">📌 Huruf / Perkataan Yang Perlu Diulang Kaji:</h4>
+        <ul id="resWeakList" style="margin:0; padding-left:20px;"></ul>
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-lg" onclick="replayLastGame()">🔄 Main Semula</button>
+        <button class="btn btn-rose btn-lg" onclick="switchView('adaptive')">🧠 Latih Jawapan Salah</button>
+        <button class="btn btn-sky btn-lg" onclick="quitGame()">🎮 Pilih Permainan Lain</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SISTEM PEMBELAJARAN ADAPTIF ================= -->
+  <div id="view-adaptive" class="section">
+    <div class="card">
+      <h2 style="margin-top:0;">🧠 Ulang Kaji Pintar (Sistem Adaptif Jawi Bee)</h2>
+      <p style="color:var(--text-muted);">
+        Jawi Bee mengesan huruf dan perkataan yang sering dijawab salah supaya murid dapat memahaminya dengan penerangan ejaan yang jelas.
+      </p>
+
+      <div id="adaptiveEmptyState" style="text-align:center; padding:30px; background:#F4FFF7; border-radius:18px; display:none;">
+        <div style="font-size:3rem;">🌟</div>
+        <h3>Syabas! Tiada rekod kesalahan buat masa ini.</h3>
+        <p>Teruskan bermain dan berlatih dalam modul pembelajaran untuk menguji penguasaan anda.</p>
+        <button class="btn btn-primary" onclick="switchView('games')">Mula Cabaran Sekarang</button>
+      </div>
+
+      <div id="adaptiveActiveArea">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <h3 style="margin:0;">Senarai Item Perlu Pengukuhan (<span id="adaptiveItemCount">0</span>)</h3>
+          <button class="btn btn-rose" onclick="startAdaptivePractice()">🎯 Mula Latihan Pemulihan Khas</button>
+        </div>
+        <div id="adaptiveQuizBox" class="game-arena" style="display:none; margin-bottom:20px;"></div>
+        <div id="weakItemsList" class="grid-modules"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MOD GURU ================= -->
+  <div id="view-teacher" class="section">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div>
+          <h2 style="margin:0;">👩‍🏫 Mod Guru Sekolah Ugama</h2>
+          <p style="margin:4px 0 0 0; color:var(--text-muted);">Sediakan set latihan khusus untuk murid dan pantau laporan kemajuan pada peranti ini.</p>
+        </div>
+        <button class="btn btn-rose btn-sm" onclick="resetAllProgress()">🗑️ Set Semula Rekod Peranti</button>
+      </div>
+
+      <div style="background:#FAF5FF; border:2px solid var(--lavender); border-radius:18px; padding:18px; margin-top:16px;">
+        <h3 style="margin-top:0;">⚙️ Jana Set Latihan Murid</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+          <div>
+            <label style="font-weight:600;">Peringkat Darjah:</label>
+            <select id="tDarjah" class="btn btn-white" style="width:100%; margin-top:4px;">
+              <option value="mudah">Darjah Pra / Darjah 1</option>
+              <option value="sederhana">Darjah 2 / Darjah 3</option>
+              <option value="sukar">Darjah 4 / Darjah 5 / Darjah 6</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight:600;">Fokus Kemahiran:</label>
+            <select id="tMode" class="btn btn-white" style="width:100%; margin-top:4px;">
+              <option value="kenali_huruf">Kenali Huruf Jawi</option>
+              <option value="sambung_huruf">Sambung Huruf</option>
+              <option value="eja_betul">Eja Perkataan Sekolah Ugama</option>
+              <option value="betulkan_ejaan">Betulkan Ejaan Salah</option>
+              <option value="jawi_rumi">Jawi ke Rumi</option>
+              <option value="rumi_jawi">Rumi ke Jawi</option>
+              <option value="susun_ayat">Susun Ayat Jawi</option>
+              <option value="peperiksaan">Simulasi Peperiksaan</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-weight:600;">Jumlah Soalan:</label>
+            <select id="tCount" class="btn btn-white" style="width:100%; margin-top:4px;">
+              <option value="5">5 Soalan</option>
+              <option value="10" selected>10 Soalan</option>
+              <option value="15">15 Soalan</option>
+              <option value="20">20 Soalan</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" style="margin-top:14px;" onclick="launchTeacherSession()">🚀 Lancarkan Latihan Murid Sekarang</button>
+      </div>
+
+      <h3 style="margin-top:24px;">📊 Laporan Kemajuan Murid (Peranti Semasa)</h3>
+      <table class="teacher-table">
+        <thead>
+          <tr>
+            <th>Modul / Kemahiran</th>
+            <th>Latihan Selesai</th>
+            <th>Tahap Penguasaan</th>
+          </tr>
+        </thead>
+        <tbody id="teacherReportBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   1. PANGKALAN DATA KURIKULUM JAWI BRUNEI DARUSSALAM (EJAAN YANG DISEMAK)
+   ========================================================================== */
+
+// 37 Huruf Jawi Lengkap (Alif hingga Nya)
+const JAWI_ALPHABET = [
+  { char: 'ا', name: 'Alif', rumi: 'A / E', conn: false, iso: 'ا', ini: 'ا', med: 'ـا', fin: 'ـا', exJawi: 'الله / ايبو', exRumi: 'Allah / Ibu', note: 'Huruf pemutus. Tidak boleh disambung dengan huruf selepasnya.' },
+  { char: 'ب', name: 'Ba', rumi: 'B', conn: true, iso: 'ب', ini: 'بـ', med: 'ـبـ', fin: 'ـب', exJawi: 'بوکو', exRumi: 'Buku', note: 'Boleh disambung sebelum dan selepasnya. Mempunyai 1 titik di bawah.' },
+  { char: 'ت', name: 'Ta', rumi: 'T', conn: true, iso: 'ت', ini: 'تـ', med: 'ـتـ', fin: 'ـت', exJawi: 'تاڠن', exRumi: 'Tangan', note: 'Boleh disambung. Mempunyai 2 titik di atas.' },
+  { char: 'ة', name: 'Ta Marbutah', rumi: 'T / H', conn: false, iso: 'ة', ini: 'ة', med: 'ـة', fin: 'ـة', exJawi: 'صلاة', exRumi: 'Solat', note: 'Hanya berada di hujung perkataan pinjaman Arab.' },
+  { char: 'ث', name: 'Tha', rumi: 'Th / S', conn: true, iso: 'ث', ini: 'ثـ', med: 'ـثـ', fin: 'ـث', exJawi: 'ثلاث', exRumi: 'Selasa', note: 'Boleh disambung. Mempunyai 3 titik di atas.' },
+  { char: 'ج', name: 'Jim', rumi: 'J', conn: true, iso: 'ج', ini: 'جـ', med: 'ـجـ', fin: 'ـج', exJawi: 'جالن', exRumi: 'Jalan', note: 'Boleh disambung. Mempunyai 1 titik di tengah.' },
+  { char: 'چ', name: 'Ca', rumi: 'C', conn: true, iso: 'چ', ini: 'چـ', med: 'ـچـ', fin: 'ـچ', exJawi: 'چينتا', exRumi: 'Cinta', note: 'Huruf Jawi Melayu. Mempunyai 3 titik di tengah.' },
+  { char: 'ح', name: 'Ha (Pedas)', rumi: 'H', conn: true, iso: 'ح', ini: 'حـ', med: 'ـحـ', fin: 'ـح', exJawi: 'حلال', exRumi: 'Halal', note: 'Boleh disambung. Tiada titik.' },
+  { char: 'خ', name: 'Kha', rumi: 'Kh', conn: true, iso: 'خ', ini: 'خـ', med: 'ـخـ', fin: 'ـخ', exJawi: 'خبر', exRumi: 'Khabar', note: 'Boleh disambung. Mempunyai 1 titik di atas.' },
+  { char: 'د', name: 'Dal', rumi: 'D', conn: false, iso: 'د', ini: 'د', med: 'ـد', fin: 'ـد', exJawi: 'دعاء', exRumi: 'Doa', note: 'Huruf pemutus. Tidak boleh disambung selepasnya.' },
+  { char: 'ذ', name: 'Dzal', rumi: 'Dz / Z', conn: false, iso: 'ذ', ini: 'ذ', med: 'ـذ', fin: 'ـذ', exJawi: 'ذکر', exRumi: 'Zikir', note: 'Huruf pemutus. Tidak boleh disambung selepasnya.' },
+  { char: 'ر', name: 'Ra', rumi: 'R', conn: false, iso: 'ر', ini: 'ر', med: 'ـر', fin: 'ـر', exJawi: 'رومه', exRumi: 'Rumah', note: 'Huruf pemutus. Tidak boleh disambung selepasnya.' },
+  { char: 'ز', name: 'Zai', rumi: 'Z', conn: false, iso: 'ز', ini: 'ز', med: 'ـز', fin: 'ـز', exJawi: 'زکاة', exRumi: 'Zakat', note: 'Huruf pemutus. Tidak boleh disambung selepasnya.' },
+  { char: 'س', name: 'Sin', rumi: 'S', conn: true, iso: 'س', ini: 'سـ', med: 'ـسـ', fin: 'ـس', exJawi: 'ساي', exRumi: 'Saya', note: 'Boleh disambung. Mempunyai 3 gigi tanpa titik.' },
+  { char: 'ش', name: 'Syin', rumi: 'Sy', conn: true, iso: 'ش', ini: 'شـ', med: 'ـشـ', fin: 'ـش', exJawi: 'شکر', exRumi: 'Syukur', note: 'Boleh disambung. Mempunyai 3 titik di atas.' },
+  { char: 'ص', name: 'Sad', rumi: 'S', conn: true, iso: 'ص', ini: 'صـ', med: 'ـصـ', fin: 'ـص', exJawi: 'صبر', exRumi: 'Sabar', note: 'Boleh disambung. Digunakan dalam istilah pinjaman Arab.' },
+  { char: 'ض', name: 'Dad', rumi: 'D', conn: true, iso: 'ض', ini: 'ضـ', med: 'ـضـ', fin: 'ـض', exJawi: 'وضوء', exRumi: 'Wuduk', note: 'Boleh disambung. Mempunyai 1 titik di atas.' },
+  { char: 'ط', name: 'Ta (Tebal)', rumi: 'T', conn: true, iso: 'ط', ini: 'طـ', med: 'ـطـ', fin: 'ـط', exJawi: 'طاعة', exRumi: 'Taat', note: 'Boleh disambung sebelum dan selepasnya.' },
+  { char: 'ظ', name: 'Za (Tebal)', rumi: 'Z', conn: true, iso: 'ظ', ini: 'ظـ', med: 'ـظـ', fin: 'ـظ', exJawi: 'ظاهر', exRumi: 'Zahir', note: 'Boleh disambung. Mempunyai 1 titik di atas.' },
+  { char: 'ع', name: 'Ain', rumi: 'A / I / U', conn: true, iso: 'ع', ini: 'عـ', med: 'ـعـ', fin: 'ـع', exJawi: 'علمو', exRumi: 'Ilmu', note: 'Berubah bentuk sepenuhnya apabila di tengah (ـعـ) dan hujung (ـع).' },
+  { char: 'غ', name: 'Ghain', rumi: 'Gh', conn: true, iso: 'غ', ini: 'غـ', med: 'ـغـ', fin: 'ـغ', exJawi: 'غائب', exRumi: 'Ghaib', note: 'Seperti huruf Ain dengan 1 titik di atas.' },
+  { char: 'ڠ', name: 'Nga', rumi: 'Ng', conn: true, iso: 'ڠ', ini: 'ڠـ', med: 'ـڠـ', fin: 'ـڠ', exJawi: 'بوڠا', exRumi: 'Bunga', note: 'Huruf Jawi Melayu. Seperti Ain dengan 3 titik di atas.' },
+  { char: 'ف', name: 'Fa', rumi: 'F', conn: true, iso: 'ف', ini: 'فـ', med: 'ـفـ', fin: 'ـف', exJawi: 'فهم', exRumi: 'Faham', note: 'Boleh disambung. Mempunyai 1 titik di atas.' },
+  { char: 'ڤ', name: 'Pa', rumi: 'P', conn: true, iso: 'ڤ', ini: 'ڤـ', med: 'ـڤـ', fin: 'ـڤ', exJawi: 'ڤاڤن', exRumi: 'Papan', note: 'Huruf Jawi Melayu. Mempunyai 3 titik di atas.' },
+  { char: 'ق', name: 'Qaf', rumi: 'Q / K', conn: true, iso: 'ق', ini: 'قـ', med: 'ـقـ', fin: 'ـق', exJawi: 'قرءان', exRumi: 'Quran', note: 'Boleh disambung. Mempunyai 2 titik di atas.' },
+  { char: 'ک', name: 'Kaf', rumi: 'K', conn: true, iso: 'ک', ini: 'کـ', med: 'ـکـ', fin: 'ـک', exJawi: 'کلس', exRumi: 'Kelas', note: 'Boleh disambung. Menggunakan bentuk Kaf Jawi.' },
+  { char: 'ݢ', name: 'Ga', rumi: 'G', conn: true, iso: 'ݢ', ini: 'ݢـ', med: 'ـݢـ', fin: 'ـݢ', exJawi: 'ݢورو', exRumi: 'Guru', note: 'Huruf Jawi Melayu. Seperti Kaf dengan 1 titik di atas.' },
+  { char: 'ل', name: 'Lam', rumi: 'L', conn: true, iso: 'ل', ini: 'لـ', med: 'ـلـ', fin: 'ـل', exJawi: 'ليمو', exRumi: 'Limau', note: 'Boleh disambung. Jika bertemu Alif menjadi لا.' },
+  { char: 'م', name: 'Mim', rumi: 'M', conn: true, iso: 'م', ini: 'مـ', med: 'ـمـ', fin: 'ـم', exJawi: 'مسجد', exRumi: 'Masjid', note: 'Boleh disambung sebelum dan selepasnya.' },
+  { char: 'ن', name: 'Nun', rumi: 'N', conn: true, iso: 'ن', ini: 'نـ', med: 'ـنـ', fin: 'ـن', exJawi: 'نبي', exRumi: 'Nabi', note: 'Boleh disambung. Mempunyai 1 titik di atas.' },
+  { char: 'و', name: 'Wau', rumi: 'W / U / O', conn: false, iso: 'و', ini: 'و', med: 'ـو', fin: 'ـو', exJawi: 'وضوء', exRumi: 'Wuduk', note: 'Huruf pemutus. Tidak boleh disambung selepasnya.' },
+  { char: 'ۏ', name: 'Va', rumi:
